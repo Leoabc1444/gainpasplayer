@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f4f2" />
+    <meta
+      name="description"
+      content="Gainpas Player — a little iPod-inspired music player."
+    />
+    <title>Gainpas Player</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <main class="ipod-screen" aria-label="Gainpas iPod display">
+      <header class="status-bar">
+        <span class="status-brand">Gainpas</span>
+      </header>
+
+      <nav class="title-bar" aria-label="Player navigation">
+        <button class="back-button" id="back-button" type="button" aria-label="Show song list">
+          <span aria-hidden="true">‹</span><span class="back-label">Music</span>
+        </button>
+        <h1 id="screen-title">Home</h1>
+        <button class="media-nav" id="media-link" type="button">Gainpas Media <span aria-hidden="true">›</span></button>
+      </nav>
+
+      <section class="now-playing" id="now-playing" aria-label="Now playing">
+        <div class="album-art" id="album-art" aria-hidden="true">
+          <img class="cover-image" id="album-cover" src="public/covers/super-again.png" alt="" />
+        </div>
+        <div class="track-info">
+          <h2 id="track-title">Super Again</h2>
+          <p id="track-artist">Gainpas</p>
+          <p class="track-album" id="track-album">Gainpas · Singles</p>
+        </div>
+
+        <div class="timeline">
+          <label class="sr-only" for="seek">Track position</label>
+          <input id="seek" class="seek" type="range" min="0" max="1000" value="0" />
+          <div class="time-labels">
+            <span id="current-time">0:00</span>
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="transport" aria-label="Playback controls">
+          <button class="transport-button" type="button" data-action="previous" aria-label="Previous song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-10 6 10 6z" /></svg>
+          </button>
+          <button class="transport-button play-button" id="play-button" type="button" aria-label="Play">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z" /></svg>
+          </button>
+          <button class="transport-button" type="button" data-action="next" aria-label="Next song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l10 6-10 6z" /></svg>
+          </button>
+        </div>
+        <p class="player-status" id="player-status" aria-live="polite">Ready to play</p>
+      </section>
+
+      <section class="song-list" id="song-list" aria-label="Songs">
+        <div class="list-heading">
+          <span>SONGS</span>
+          <span id="song-count">2 ITEMS</span>
+        </div>
+        <div class="song-rows">
+          <button class="song-row is-active" type="button" data-track="0" aria-current="true">
+            <span class="row-marker" aria-hidden="true">♪</span>
+            <span class="row-copy"><span class="row-title">Super Again</span><span class="row-subtitle">Gainpas</span></span>
+            <span class="row-duration" data-duration="0">--:--</span>
+            <span class="row-chevron" aria-hidden="true">›</span>
+          </button>
+          <button class="song-row" type="button" data-track="1">
+            <span class="row-marker" aria-hidden="true">♪</span>
+            <span class="row-copy"><span class="row-title">Beautiful Again</span><span class="row-subtitle">Gainpas</span></span>
+            <span class="row-duration" data-duration="1">--:--</span>
+            <span class="row-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="list-footer">SELECT A SONG TO PLAY</div>
+        <div class="music-upload">
+          <div class="music-upload-row">
+            <label class="upload-button" for="music-file">＋ Add music to Home</label>
+            <input id="music-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" />
+            <span class="file-name" id="music-file-name">Your music stays on this device</span>
+            <button class="post-button" id="add-music-button" type="button">Add</button>
+          </div>
+          <p class="music-status" id="music-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="media-app" id="media-app" aria-label="Gainpas Media" hidden>
+        <form class="media-composer" id="media-form">
+          <label class="composer-title" for="media-caption">SHARE SOMETHING</label>
+          <textarea id="media-caption" rows="2" maxlength="280" placeholder="Write a caption..." required></textarea>
+          <div class="composer-actions">
+            <label class="upload-button" for="media-file">＋ Add photo or video</label>
+            <input id="media-file" type="file" accept="image/*,video/*" required />
+            <span class="file-name" id="file-name">No file selected</span>
+            <button class="post-button" type="submit">Post</button>
+          </div>
+          <p class="media-status" id="media-status" aria-live="polite">Posts are saved on this device.</p>
+        </form>
+        <div class="media-feed" id="media-feed" aria-live="polite"></div>
+      </section>
+
+      <footer class="screen-footer">
+        <button class="library-button" id="library-button" type="button">♫ <span>Gainpas Player</span></button>
+      </footer>
+      <audio id="audio" preload="metadata"></audio>
+    </main>
+  </body>
+</html>
